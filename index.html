@@ -211,6 +211,18 @@
     *, *::before, *::after { animation:none !important; transition:none !important; }
     .js .rv { opacity:1; transform:none; }
   }
+  /* isca: e-mail e o pdf abre na página seguinte (banco de leads, 30/11) */
+  .lead-box { --lb-bg:var(--card); --lb-line:var(--line); --lb-ink:var(--ink); --lb-muted:var(--muted); --lb-in:#fff; background:var(--lb-bg); border:1px solid var(--lb-line); border-radius:20px; padding:40px; display:grid; grid-template-columns:1.1fr 1fr; gap:36px; align-items:center; }
+  .lead-box h2 { margin:10px 0 12px; font-size:clamp(30px, 3.6vw, 44px); line-height:1.05; }
+  #isca { scroll-margin-top:90px; }
+  .lead-box p { color:var(--lb-muted); margin:0; }
+  .lead-form { display:flex; flex-direction:column; gap:12px; }
+  .lead-form input[type=email] { font:inherit; font-size:17px; padding:15px 16px; border-radius:12px; border:1px solid var(--lb-line); background:var(--lb-in); color:var(--lb-ink); width:100%; box-sizing:border-box; }
+  .lead-form button { justify-content:center; border:0; cursor:pointer; font:inherit; font-weight:700; }
+  .lead-form button[disabled] { opacity:.6; cursor:wait; }
+  .lead-form small { color:var(--lb-muted); font-size:13px; }
+  .lead-form .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  @media (max-width:760px) { .lead-box { grid-template-columns:1fr; padding:26px 20px; gap:22px; } }
 </style>
 </head>
 <body>
@@ -391,6 +403,20 @@
     </div>
   </section>
 
+  <section id="isca" style="padding-top:0">
+    <div class="wrap">
+      <div class="lead-box rv">
+        <div><div class="kicker">Free worksheet · 4 pages</div><h2>Find your <span class="mark">minimum</span> hourly rate.</h2><p>The 3-step method behind our calculator, written out so you can do it by hand. With a worked example.</p></div>
+        <form class="lead-form" id="lead-form" novalidate>
+          <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="e-mail">
+          <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit">Download the free worksheet →</button>
+          <small>By downloading, you agree to receive our emails. Unsubscribe anytime.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap faq">
       <div class="head rv"><div class="kicker">Questions</div><h2>Frequently asked</h2></div>
@@ -455,6 +481,29 @@
   }
   document.querySelectorAll('.inputs input').forEach(i => i.addEventListener('input', calc));
   calc();
+</script>
+<script>
+  // isca: guarda o e-mail na função de captura e abre o pdf. sem captura configurada, o pdf abre do mesmo jeito.
+  (function () {
+    const CAPTURA_URL = "https://wuohitlbovcpxujdhvjc.supabase.co/functions/v1/fazendinha-captura";
+    const SITE = "freelancermoneykit", PDF = "assets/Freelancer_Money_Kit_Minimum_Rate_Worksheet.pdf";
+    const f = document.getElementById('lead-form');
+    if (!f) return;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = f.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.email.focus(); f.email.select(); return; }
+      const btn = f.querySelector('button'); btn.disabled = true;
+      if (CAPTURA_URL && !f.website.value) {
+        try {
+          // text/plain: pedido simples, sem pré-checagem de cors
+          await fetch(CAPTURA_URL + '/lead', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify({ email, site: SITE }), keepalive: true });
+        } catch (_) {}
+      }
+      window.location.href = PDF;
+    });
+  })();
 </script>
 </body>
 </html>
