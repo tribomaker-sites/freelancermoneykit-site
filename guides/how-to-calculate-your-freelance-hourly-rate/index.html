@@ -49,6 +49,8 @@
   @media (max-width:600px) { body { font-size:17px; } .wrap { padding:0 16px; } article { padding:36px 16px 16px; } .cta { padding:0 16px; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Calculate Your Freelance Hourly Rate (Step by Step)", "description": "Not sure what to charge? Work out a minimum freelance hourly rate from your income goal, expenses, taxes and real billable hours.", "datePublished": "2026-11-30", "publisher": {"@type": "Organization", "name": "Freelancer Money Kit"}}</script>
+<script>window.CF = { site: "freelancermoneykit", lang: "en", pixel: "", preco: 19, moeda: "USD", secao: "buy" };</script>
+<script src="/assets/rastreio.js" defer></script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -94,18 +96,5 @@
   <span>© Freelancer Money Kit · <a href="/guides/">Guides</a></span>
   <span>Av. Afonso Pena, 2744 · Belo Horizonte, MG · 30130-007 · Brazil</span>
 </div></footer>
-<script>
-  (function () {
-    const CAPTURA_URL = "https://wuohitlbovcpxujdhvjc.supabase.co/functions/v1/fazendinha-captura", SITE = "freelancermoneykit";
-    const ev = (evento) => {
-      if (navigator.webdriver) return;
-      let origem = '';
-      try { const h = document.referrer ? new URL(document.referrer).hostname : ''; origem = h === location.hostname ? '' : h; } catch (_) {}
-      try { navigator.sendBeacon(CAPTURA_URL + '/evento', new Blob([JSON.stringify({ site: SITE, evento, origem })], { type: 'text/plain' })); } catch (_) {}
-    };
-    ev('visita');
-    document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach((a) => a.addEventListener('click', () => ev('clique_comprar')));
-  })();
-</script>
 </body>
 </html>
